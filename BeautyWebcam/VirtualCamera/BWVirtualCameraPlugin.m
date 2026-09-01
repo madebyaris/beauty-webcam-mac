@@ -135,7 +135,7 @@ static OSStatus BWVirtualCameraDeviceGetPropertyDataSize(CMIOObjectID objectID,
     os_log_info(bw_virtualcam_log(), "🎥 Creating virtual camera device...");
     
     // Create device description
-    CMIODeviceID deviceID;
+    CMIODeviceID deviceID __attribute__((unused));
     
     // For now, we'll use a simplified approach that focuses on making the device visible
     // The full CoreMediaIO plugin architecture is quite complex and typically requires
@@ -343,7 +343,7 @@ static OSStatus BWVirtualCameraDeviceGetPropertyDataSize(CMIOObjectID objectID,
 #pragma mark - CoreMediaIO Callbacks (Simplified)
 
 // These are simplified stubs - a full implementation would need complete property handling
-static OSStatus BWVirtualCameraDeviceGetPropertyData(CMIOObjectID objectID,
+static OSStatus __attribute__((unused)) BWVirtualCameraDeviceGetPropertyData(CMIOObjectID objectID,
                                                    const CMIOObjectPropertyAddress *address,
                                                    UInt32 qualifierDataSize,
                                                    const void *qualifierData,
@@ -383,7 +383,7 @@ static OSStatus BWVirtualCameraDeviceGetPropertyData(CMIOObjectID objectID,
     }
 }
 
-static OSStatus BWVirtualCameraDeviceSetPropertyData(CMIOObjectID objectID,
+static OSStatus __attribute__((unused)) BWVirtualCameraDeviceSetPropertyData(CMIOObjectID objectID,
                                                    const CMIOObjectPropertyAddress *address,
                                                    UInt32 qualifierDataSize,
                                                    const void *qualifierData,
@@ -397,7 +397,7 @@ static OSStatus BWVirtualCameraDeviceSetPropertyData(CMIOObjectID objectID,
     return kCMIOHardwareUnsupportedOperationError;
 }
 
-static OSStatus BWVirtualCameraDeviceGetPropertyDataSize(CMIOObjectID objectID,
+static OSStatus __attribute__((unused)) BWVirtualCameraDeviceGetPropertyDataSize(CMIOObjectID objectID,
                                                         const CMIOObjectPropertyAddress *address,
                                                         UInt32 qualifierDataSize,
                                                         const void *qualifierData,

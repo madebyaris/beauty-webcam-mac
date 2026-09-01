@@ -210,7 +210,11 @@
             break;
     }
     
-    NSImage *image = [NSImage imageWithSystemSymbolName:imageName accessibilityDescription:@"BeautyWebcam"];
+    NSImage *image = nil;
+    
+    if (@available(macOS 11.0, *)) {
+        image = [NSImage imageWithSystemSymbolName:imageName accessibilityDescription:@"BeautyWebcam"];
+    }
     
     if (!image) {
         // Fallback to a simple text-based icon
@@ -319,9 +323,8 @@
     // Update icon with animation frame
     NSImage *image = [self statusImageForState:BWApplicationStateProcessing];
     
-    // Modify alpha for pulsing effect
-    CGFloat alpha = 0.5 + (0.5 * (self.animationFrame / 2.0));
-    // Note: For a real pulsing effect, we'd need to create a new image with alpha
+    // Note: Modify alpha for pulsing effect (for future implementation)
+    // CGFloat alpha = 0.5 + (0.5 * (self.animationFrame / 2.0));
     
     self.statusItem.button.image = image;
 }
