@@ -6,7 +6,7 @@ BUILD_DIR = build/Manual
 
 # Compiler settings
 CC = clang
-ARCH = arm64
+ARCH = x86_64
 SDK = macosx
 MIN_VERSION = 10.15
 
